@@ -1,0 +1,1 @@
+{"case_id":"example-001","task":"按论文章节总结目的、方法、结果，关键结论给出页码依据；说明局限。","material":{"file":"paper.pdf"},"output_contract":{"fields":["case_id","status","summary","evidence","uncertainties"]}}

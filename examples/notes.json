@@ -1,0 +1,333 @@
+{
+  "paper": {
+    "title": "Attention Is All You Need",
+    "authors": "Vaswani et al.",
+    "venue": "NeurIPS 2017 (arXiv:1706.03762v7)",
+    "year": "2017",
+    "language": "en"
+  },
+  "status_reason": "自测：结构化笔记与校验。",
+  "paper_card": {
+    "research_questions": [
+      {
+        "text": "能否去掉循环结构，仅用注意力建立全局依赖并保持/提升翻译质量？",
+        "note_ids": [
+          "N01",
+          "N02"
+        ]
+      }
+    ],
+    "data": [
+      {
+        "text": "WMT 2014 英德（约 450 万句对）与英法（3600 万句对）",
+        "note_ids": [
+          "N03",
+          "N04"
+        ]
+      }
+    ],
+    "method_conditions": [
+      {
+        "text": "Adam(0.9, 0.98, 1e-9) + 4000 步 warmup；英法任务用 word-piece 词表 32000",
+        "note_ids": [
+          "N05",
+          "N04"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "text": "英德 28.4 BLEU，比已有最好结果（含集成）高 2 BLEU 以上",
+        "note_ids": [
+          "N06"
+        ]
+      },
+      {
+        "text": "英法任务结果（见笔记）",
+        "note_ids": [
+          "N07"
+        ]
+      }
+    ],
+    "conclusions": [
+      {
+        "text": "Transformer 以远少于此前模型的训练时间达到新的最好翻译质量",
+        "note_ids": [
+          "N08"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "仅在文本翻译任务上验证；其他模态、更大输出词表等留作未来工作",
+        "note_ids": [
+          "N09"
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "order": 1,
+      "title_verbatim": "Abstract",
+      "page_start": 1,
+      "role": "abstract",
+      "purpose": "概述问题、方案与主要结果。",
+      "summary": "提出仅基于注意力的 Transformer，两个翻译任务上质量更好、更可并行、训练更省时。",
+      "link_from_prev": "",
+      "note_ids": [
+        "N06",
+        "N07"
+      ],
+      "paragraph_id": "P1_14"
+    },
+    {
+      "order": 2,
+      "title_verbatim": "1 Introduction",
+      "page_start": 2,
+      "role": "introduction",
+      "purpose": "说明循环网络的串行约束与注意力的现状。",
+      "summary": "循环网络的计算不可并行；已有注意力多与循环网络结合；本文提出完全基于注意力的 Transformer。",
+      "link_from_prev": "承接摘要给出的结论，交代动机。",
+      "note_ids": [
+        "N01",
+        "N02"
+      ],
+      "paragraph_id": "P2_0"
+    },
+    {
+      "order": 3,
+      "title_verbatim": "2 Background",
+      "page_start": 2,
+      "role": "introduction",
+      "purpose": "说明减少串行计算的已有工作。",
+      "summary": "Extended Neural GPU、ByteNet、ConvS2S 以卷积并行计算，但依赖距离仍随间隔增长。",
+      "link_from_prev": "由动机转向与本工作最接近的几类模型。",
+      "note_ids": [],
+      "paragraph_id": "P2_5"
+    },
+    {
+      "order": 4,
+      "title_verbatim": "3 Model Architecture",
+      "page_start": 2,
+      "role": "methods",
+      "purpose": "给出编码器—解码器结构与注意力、前馈、位置编码的设计。",
+      "summary": "编码器和解码器各由 N=6 层堆叠；多头自注意力；残差连接与层归一化；正弦位置编码。",
+      "link_from_prev": "背景说明“为什么要换一种结构”，本节给出该结构。",
+      "note_ids": [
+        "N02"
+      ],
+      "paragraph_id": "P2_10"
+    },
+    {
+      "order": 5,
+      "title_verbatim": "5 Training",
+      "page_start": 7,
+      "role": "methods",
+      "purpose": "说明数据、硬件、优化器与正则化设置。",
+      "summary": "WMT 2014 英德 450 万句对、英法 3600 万句对；Adam + warmup；dropout 与 label smoothing。",
+      "link_from_prev": "结构确定后，说明让它训练成立的前提条件。",
+      "note_ids": [
+        "N03",
+        "N04",
+        "N05"
+      ],
+      "paragraph_id": "P7_3"
+    },
+    {
+      "order": 6,
+      "title_verbatim": "6 Results",
+      "page_start": 8,
+      "role": "results",
+      "purpose": "报告机器翻译、模型变体与句法分析结果。",
+      "summary": "big 模型英德 28.4 BLEU、英法 41.8 BLEU，均超过此前最好结果；注意头数过多或过少都会掉点。",
+      "link_from_prev": "在训练设置下得到的实验结果。",
+      "note_ids": [
+        "N06",
+        "N07"
+      ],
+      "paragraph_id": "P8_14"
+    },
+    {
+      "order": 7,
+      "title_verbatim": "7 Conclusion",
+      "page_start": 10,
+      "role": "conclusion",
+      "purpose": "总结贡献并指出未来方向。",
+      "summary": "首个完全基于注意力的序列转换模型；未来计划扩展到文本以外的模态等。",
+      "link_from_prev": "由结果收束为结论与后续方向。",
+      "note_ids": [
+        "N08",
+        "N09"
+      ],
+      "paragraph_id": "P10_5"
+    }
+  ],
+  "notes": [
+    {
+      "id": "N01",
+      "kind": "research_question",
+      "claim": "循环网络的计算沿序列位置串行展开，无法在训练样本内部并行，这是作者要解决的核心约束。",
+      "term": "sequential computation",
+      "aliases": [
+        "串行计算",
+        "顺序计算"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 2,
+        "quote": "The fundamental constraint of sequential computation, however, remains.",
+        "paragraph_id": "P2_2"
+      }
+    },
+    {
+      "id": "N02",
+      "kind": "research_question",
+      "claim": "作者提出 Transformer：完全去掉循环结构，只靠注意力机制建立输入与输出之间的全局依赖。",
+      "term": "Transformer",
+      "aliases": [
+        "变换器"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 2,
+        "quote": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+        "paragraph_id": "P2_4"
+      }
+    },
+    {
+      "id": "N03",
+      "kind": "method_condition",
+      "claim": "英德翻译任务使用 WMT 2014 数据集，约 450 万句对；句对按近似长度分批。",
+      "term": "WMT 2014 En-De",
+      "aliases": [
+        "WMT2014 英德"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 7,
+        "quote": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs.",
+        "paragraph_id": "P7_6"
+      }
+    },
+    {
+      "id": "N04",
+      "kind": "data",
+      "claim": "英法翻译任务使用 WMT 2014 数据集，包含 3600 万句对，并把词表限制为 32000 个 word-piece。",
+      "term": "WMT 2014 En-Fr",
+      "aliases": [
+        "WMT2014 英法"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 7,
+        "quote": "we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38].",
+        "paragraph_id": "P7_6"
+      }
+    },
+    {
+      "id": "N05",
+      "kind": "method_condition",
+      "claim": "优化器为 Adam，β1=0.9、β2=0.98、ε=1e-9；学习率先线性 warmup 4000 步再按步数的平方根倒数衰减。",
+      "term": "Adam",
+      "aliases": [
+        "warmup 学习率"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 7,
+        "quote": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ε = 10−9.",
+        "paragraph_id": "P7_10"
+      }
+    },
+    {
+      "id": "N06",
+      "kind": "finding",
+      "claim": "在 WMT 2014 英德任务上取得 28.4 BLEU，比包括集成模型在内的已有最好结果高出 2 BLEU 以上。",
+      "term": "28.4 BLEU",
+      "aliases": [
+        "英德 BLEU"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 1,
+        "quote": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+        "paragraph_id": "P1_15"
+      }
+    },
+    {
+      "id": "N07",
+      "kind": "finding",
+      "claim": "英法任务上 big 模型在 8 块 GPU 上训练 3.5 天后取得 41.8 BLEU，为新的单模型最好成绩。",
+      "term": "41.8 BLEU",
+      "aliases": [
+        "英法 BLEU"
+      ],
+      "confidence": "medium",
+      "anchor": {
+        "page": 1,
+        "quote": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+        "paragraph_id": "P1_15"
+      }
+    },
+    {
+      "id": "N08",
+      "kind": "conclusion",
+      "claim": "Transformer 是首个完全基于注意力的序列转换模型，在两项翻译任务上以远少于之前的训练时间达到新的最好水平。",
+      "term": "Transformer",
+      "aliases": [],
+      "confidence": "high",
+      "anchor": {
+        "page": 10,
+        "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.",
+        "paragraph_id": "P10_6"
+      }
+    },
+    {
+      "id": "N09",
+      "kind": "limitation",
+      "claim": "作者把“扩展到文本以外的输入输出模态”等列为未来工作，即本文仅在文本翻译任务上验证。",
+      "term": "future work",
+      "aliases": [
+        "未来工作"
+      ],
+      "confidence": "high",
+      "anchor": {
+        "page": 10,
+        "quote": "We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video.",
+        "paragraph_id": null
+      }
+    },
+    {
+      "id": "N10",
+      "kind": "finding",
+      "claim": "正文 6.1 节称英法任务上 big 模型取得 41.0 BLEU，低于 1/4 的此前训练成本。",
+      "term": "41.0 BLEU",
+      "aliases": [
+        "英法 BLEU 正文数值"
+      ],
+      "confidence": "medium",
+      "anchor": {
+        "page": 8,
+        "quote": "our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+        "paragraph_id": "P8_17"
+      }
+    }
+  ],
+  "not_reported": [],
+  "conflicts": [
+    {
+      "description": "英法 big 模型的 BLEU：摘要与表 2 为 41.8，正文 6.1 节为 41.0",
+      "note_ids": [
+        "N07",
+        "N10"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "41.0 与 41.8 哪个是最终值",
+      "reason": "同一论文内部数值不一致"
+    }
+  ]
+}

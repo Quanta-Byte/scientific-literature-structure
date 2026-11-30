@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-11-30T13:05:38+00:00",
+  "errors": [],
+  "warnings": [],
+  "coverage": {
+    "research_questions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "研究问题"
+    },
+    "data": {
+      "status": "recorded",
+      "items": 1,
+      "label": "数据"
+    },
+    "method_conditions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "方法条件"
+    },
+    "findings": {
+      "status": "recorded",
+      "items": 2,
+      "label": "主要发现"
+    },
+    "conclusions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "结论"
+    },
+    "limitations": {
+      "status": "recorded",
+      "items": 1,
+      "label": "局限"
+    }
+  }
+}
