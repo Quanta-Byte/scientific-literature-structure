@@ -120,14 +120,68 @@ def main():
 
     root = a.root or os.path.dirname(a.case) or "."
     report["files"] = list_files(root)
+    report["materials"] = materials(report["files"], report["material_refs"], root)
     res = "environment/resources.yaml"
     if os.path.exists(res):
         with open(res, encoding="utf-8", errors="replace") as f:
             report["resources_yaml_head"] = f.read()[:1500]
 
+    task_text = "\n".join(str(v) for _, v in hits["task"])
+    if report["task_md"].get("head"):
+        task_text += "\n" + report["task_md"]["head"]
+    report["task_types"] = task_types(task_text)
+
+    report["next_step"] = ("完整阅读 task.md 与 output_contract 指向的任何文件；材料以实际文件为准，不按标签猜测内容。"
+                          "识别结果只是关键词命中，以 task.md 原文为准。")
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    print("\n下一步：完整阅读 task.md 与 output_contract 指向的任何文件；材料以实际文件为准，不按标签猜测内容。")
     return 0
+
+
+TYPE_RULES = [
+    # (类型, task_output.json 的 type, 关键词, 本 Skill 对应的做法)
+    ("translation", "translation", r"翻译|译文|translate|translation",
+     "逐句/逐段翻译写入 work/task_output.json（type=translation），每条带 page + 原文 quote；术语保留原文并统一"),
+    ("verification", "verification", r"核验|核实|核对|验证.*(说法|结论|是否)|判断.*是否|verify|fact[- ]?check|validate",
+     "每条待核验说法写入 work/task_output.json（type=verification）：status=supported|contradicted|not_reported + 证据引文与页码"),
+    ("extraction", "extraction", r"提取|抽取|抽出|列出.*(参数|字段|指标)|extract",
+     "提取结果写入 work/task_output.json（type=extraction），每条带 page + quote；原文没有的写 not_reported，不补默认值"),
+    ("answers", "answers", r"问答|回答|回答以下|简答|解答|问[:：]|question|answer",
+     "逐题作答写入 work/task_output.json（type=answers），每条 answer 后面跟 page + quote + note_ids"),
+]
+
+
+def task_types(text):
+    """从任务说明里识别任务类型。可多选；识别不到时按“结构化笔记”处理。"""
+    found = []
+    for name, ttype, pat, how in TYPE_RULES:
+        m = re.search(pat, text, re.I)
+        if m:
+            found.append({"type": name, "task_output_type": ttype, "evidence": m.group(0), "how": how})
+    return {
+        "detected": found,
+        "notes_always_required": True,
+        "advice": ("任务同时包含 %s；notes.json 的章节总结/论文卡片/知识点照常完成，任务输出另写 work/task_output.json。"
+                   % " + ".join(x["type"] for x in found)) if found else
+                  ("未识别出翻译/核验/提取/问答字样：按“文献总结与结构化笔记”完成 notes.json 即可；"
+                   "若 task.md 另有要求，以其原文为准并对照 output_contract 逐字段核对。"),
+        "contract_note": "output_contract 里出现、而本 Skill 产物没有同名字段的，由 check_and_build.py 按契约映射自动填入；"
+                         "提交前用 result.json 逐字段对照 output_contract，缺的字段补齐，不要留空壳。",
+    }
+
+
+def materials(files, refs, root):
+    pdfs = [n for n, _ in files if n.lower().endswith(".pdf")]
+    for p, v in refs:
+        if isinstance(v, str) and v.lower().endswith(".pdf"):
+            name = os.path.basename(v.replace("\\", "/"))
+            if name and name not in pdfs:
+                pdfs.append(name)
+    others = [n for n, _ in files if n.lower().endswith(MATERIAL_EXT) and not n.lower().endswith(".pdf")]
+    return {"pdf_count": len(pdfs), "pdfs": pdfs, "other_materials": others[:20],
+            "advice": ("多篇材料：每篇各建一个工作目录（work/<论文名>/）分别抽取与校验，"
+                       "再用 scripts/compare_cards.py 把论文卡片并排比较" if len(pdfs) > 1 else
+                       "单篇材料：按 SKILL.md 标准流程处理" if len(pdfs) == 1 else
+                       "输入目录里没有 PDF：确认材料是否为文本/Office 文件，或路径是否在 case.json 的字段里给出")}
 
 
 if __name__ == "__main__":

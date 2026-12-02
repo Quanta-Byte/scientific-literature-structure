@@ -1,0 +1,4 @@
+python3 scripts/verify_result.py --pdf paper.pdf --result out/result.json
+独立复核  后端=pymupdf  共 17 项  通过 17  未通过 0
+result.json 自称：引文 10/10，标题 7/7
+  ✓ 全部引文与标题都能按页码在原文逐字找到

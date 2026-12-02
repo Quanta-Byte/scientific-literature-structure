@@ -123,13 +123,20 @@ def numbering(t):
     return m.group(1) if m else None
 
 
+def _is_formula(t):
+    """公式行特征：等号/关系符，或“Where …”开头的公式说明。以编号开头的公式行（“2 R …”）也算。"""
+    return bool(re.search(r"[=∑∏∫≈≤≥←→∈]|\bwhere\b", t, re.I))
+
+
 def _looks_non_heading(t):
-    """公式行、表格数字行、作者行等常因字号/加粗被误判为标题的无编号块。"""
+    """公式行、表格数字行、作者行等常因字号/加粗被误判为标题的块。公式特征对编号块同样生效。"""
+    if _is_formula(t):
+        return True
     if is_numbered(t) or CN_HEAD.match(t):
         return False
-    if "@" in t or any(ch in t for ch in "∗†‡"):
+    if t.count("(") >= 3 and t.count(")") >= 3:       # 复杂度表格行（O(n) O(1) …）不是标题
         return True
-    if re.search(r"[=∑∏∫≈≤≥←→]|\bwhere\b", t):
+    if "@" in t or any(ch in t for ch in "∗†‡"):
         return True
     digits = len(re.findall(r"\d", t))
     return bool(digits) and digits / max(1, len(t)) > 0.3
@@ -267,6 +274,18 @@ def extract_pdftotext(path):
     return "pdftotext", pages
 
 
+def extract_builtin(path):
+    """零依赖后端（minipdf.py，只用标准库）：任何 Python 3 环境可用，作为最后的兜底。"""
+    try:
+        import minipdf
+    except ImportError:
+        raise RuntimeError("minipdf.py 不在 extract_pdf.py 同目录")
+    try:
+        return minipdf.extract_builtin(path)
+    except minipdf.Encrypted as e:
+        raise Encrypted(str(e))
+
+
 # ---------------------------------------------------------------- post-process
 
 def mark_headers_footers(pages):
@@ -316,7 +335,7 @@ def mark_headings(pages, backend):
                 too_long = len(t) > 120 or len(t.split()) > 22
                 styled = (b["size"] >= 1.08 * body_size or (b.get("bold") or 0) >= 0.6)
                 t_rule = b["text"].strip()
-                if _looks_non_heading(t_rule) and not is_numbered(t_rule) and not CN_HEAD.match(t_rule):
+                if _looks_non_heading(t_rule):
                     b["flags"] = [f for f in flags if f != "heading"]
                     flags = b["flags"]
                 if "heading" in flags and styled and too_long and not is_numbered(t):
@@ -480,7 +499,7 @@ def main():
         return 3
 
     backend, pages, error = None, None, None
-    order = (extract_pymupdf, extract_pypdf, extract_pdfplumber, extract_pdftotext)
+    order = (extract_pymupdf, extract_pypdf, extract_pdfplumber, extract_pdftotext, extract_builtin)
     if os.environ.get("PAPER_NOTES_BACKEND"):        # 测试/排障用：强制指定后端 pymupdf|pypdf|pdfplumber|pdftotext
         order = tuple(f for f in order if f.__name__ == "extract_" + os.environ["PAPER_NOTES_BACKEND"]) or order
     for fn in order:
@@ -518,7 +537,11 @@ def main():
         f.write(paper_md)
 
     anomalies = []
-    if backend != "pymupdf":
+    if backend == "builtin":
+        anomalies.append("backend_builtin: 环境里没有 PyMuPDF/pypdf/pdfplumber/pdftotext，已用零依赖解析。"
+                         "空格为启发式恢复、双栏未重排、个别连字与数学符号可能显示为乱码；引文请从 paper.md 原样复制，"
+                         "短句为主；章节以正文编号为准。若有网络可 `pip install pymupdf` 后重跑本步")
+    elif backend != "pymupdf":
         anomalies.append("backend_%s: 无版面/字号信息，标题仅靠正则识别，需人工核对章节" % backend)
     if low_pages:
         anomalies.append("low_text_pages %s: 这些页几乎无文本层，可能是扫描图/整页图表，需 OCR 或看图" % low_pages[:20])

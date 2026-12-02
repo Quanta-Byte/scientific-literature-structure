@@ -3,7 +3,8 @@
   "case_id": "example-001",
   "input_id": "example-001",
   "status": "success",
-  "status_reason": "自测：结构化笔记与校验。",
+  "status_reason": "所有锚点均已核验命中",
+  "overview": null,
   "paper": {
     "title": "Attention Is All You Need",
     "authors": "Vaswani et al.",
@@ -479,6 +480,7 @@
     "anchors_verified": 10,
     "headings_total": 7,
     "headings_verified": 7,
+    "auto_repairs": [],
     "coverage": {
       "research_questions": {
         "status": "recorded",
@@ -515,6 +517,7 @@
   "validation": {
     "errors": 0,
     "warnings": 0,
+    "auto_repairs": 0,
     "report_file": "validation_report.json",
     "machine_checked": [
       "quote_verbatim_hit",
@@ -535,6 +538,7 @@
     "case_id": "example-001",
     "status": "success",
     "summary": {
+      "overview": null,
       "paper": {
         "title": "Attention Is All You Need",
         "authors": "Vaswani et al.",
@@ -1011,6 +1015,7 @@
       "anchors_verified": 10,
       "headings_total": 7,
       "headings_verified": 7,
+      "auto_repairs": [],
       "coverage": {
         "research_questions": {
           "status": "recorded",
@@ -1066,7 +1071,7 @@
   "unmapped_contract_fields": [],
   "changes": [],
   "run": {
-    "generated_at": "2026-11-30T13:05:38+00:00",
+    "generated_at": "2026-12-02T05:44:26+00:00",
     "tools": {
       "python": "3.13.18",
       "pymupdf": "2.2",
@@ -1075,6 +1080,7 @@
     }
   },
   "summary": {
+    "overview": null,
     "paper": {
       "title": "Attention Is All You Need",
       "authors": "Vaswani et al.",

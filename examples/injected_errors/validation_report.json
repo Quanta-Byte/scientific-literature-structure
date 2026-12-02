@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-02T05:44:28+00:00",
+  "errors": [
+    {
+      "level": "error",
+      "code": "E_QUOTE_NOT_FOUND",
+      "message": "引文未在原文命中（必须逐字复制，不得改写）: N02",
+      "ref": "N02"
+    },
+    {
+      "level": "error",
+      "code": "E_HEADING_NOT_FOUND",
+      "message": "章节标题未在原文命中，title_verbatim 必须逐字复制原标题",
+      "ref": 4
+    },
+    {
+      "level": "error",
+      "code": "E_CARD_NO_EVIDENCE",
+      "message": "卡片字段 `findings` 的条目没有 note_ids，每条必须由带锚点的笔记支撑: 没有笔记支撑的结论",
+      "ref": null
+    }
+  ],
+  "warnings": [],
+  "auto_repairs": [
+    {
+      "id": "N01",
+      "fix": "page",
+      "from": 3,
+      "to": 2
+    }
+  ],
+  "info": [
+    {
+      "level": "info",
+      "code": "I_AUTOFIX_PAGE",
+      "message": "页码记错，已按引文逐字命中的页改正: N01 第 3 → 2 页",
+      "ref": "N01"
+    }
+  ],
+  "coverage": {
+    "research_questions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "研究问题"
+    },
+    "data": {
+      "status": "recorded",
+      "items": 1,
+      "label": "数据"
+    },
+    "method_conditions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "方法条件"
+    },
+    "findings": {
+      "status": "recorded",
+      "items": 2,
+      "label": "主要发现"
+    },
+    "conclusions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "结论"
+    },
+    "limitations": {
+      "status": "recorded",
+      "items": 1,
+      "label": "局限"
+    }
+  }
+}

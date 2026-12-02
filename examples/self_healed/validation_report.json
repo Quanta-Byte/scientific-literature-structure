@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-02T05:44:29+00:00",
+  "errors": [],
+  "warnings": [],
+  "auto_repairs": [
+    {
+      "id": "N01",
+      "fix": "quote",
+      "similarity": 0.984,
+      "as_written": "The Xundamental constraint of sequential computation, however, remains.",
+      "to": "The fundamental constraint of sequential computation, however, remains."
+    },
+    {
+      "id": "N03",
+      "fix": "quote",
+      "similarity": 1.0,
+      "as_written": "We trained on 2014 English-German dataset consisting of about 4.5 million sentence pairs.",
+      "to": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs."
+    },
+    {
+      "id": "N04",
+      "fix": "quote",
+      "similarity": 0.984,
+      "as_written": "we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary 38",
+      "to": "we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [3"
+    },
+    {
+      "id": "N05",
+      "fix": "page",
+      "from": 9,
+      "to": 7
+    },
+    {
+      "id": 4,
+      "fix": "heading_text",
+      "similarity": 0.889,
+      "as_written": "3 Modle Architecture",
+      "to": "3 Model Architecture"
+    }
+  ],
+  "info": [
+    {
+      "level": "info",
+      "code": "I_AUTOFIX_QUOTE",
+      "message": "引文转写有出入，已替换为原文逐字片段（重合度 0.98）: N01",
+      "ref": "N01"
+    },
+    {
+      "level": "info",
+      "code": "I_AUTOFIX_QUOTE",
+      "message": "引文转写有出入，已替换为原文逐字片段（重合度 1.00）: N03",
+      "ref": "N03"
+    },
+    {
+      "level": "info",
+      "code": "I_AUTOFIX_QUOTE",
+      "message": "引文转写有出入，已替换为原文逐字片段（重合度 0.98）: N04",
+      "ref": "N04"
+    },
+    {
+      "level": "info",
+      "code": "I_AUTOFIX_PAGE",
+      "message": "页码记错，已按引文逐字命中的页改正: N05 第 9 → 7 页",
+      "ref": "N05"
+    },
+    {
+      "level": "info",
+      "code": "I_AUTOFIX_QUOTE",
+      "message": "章节标题转写有出入，已替换为原标题逐字片段（重合度 0.89）: 3 Model Architecture",
+      "ref": 4
+    }
+  ],
+  "coverage": {
+    "research_questions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "研究问题"
+    },
+    "data": {
+      "status": "recorded",
+      "items": 1,
+      "label": "数据"
+    },
+    "method_conditions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "方法条件"
+    },
+    "findings": {
+      "status": "recorded",
+      "items": 2,
+      "label": "主要发现"
+    },
+    "conclusions": {
+      "status": "recorded",
+      "items": 1,
+      "label": "结论"
+    },
+    "limitations": {
+      "status": "recorded",
+      "items": 1,
+      "label": "局限"
+    }
+  }
+}

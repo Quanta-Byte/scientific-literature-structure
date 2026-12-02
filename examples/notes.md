@@ -1,6 +1,6 @@
 # 结构化笔记：Attention Is All You Need
 
-> 状态：success — 自测：结构化笔记与校验。
+> 状态：success — 所有锚点均已核验命中
 
 ## 论文卡片
 
